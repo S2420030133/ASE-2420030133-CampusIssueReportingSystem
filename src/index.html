@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Campus Issue Reporting and Resolution System (CIRRS) for KLH Students and Staff." />
+  <title>CIRRS - Campus Issue Reporting & Resolution System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo-container">
+      <div class="badge">KLH ASE</div>
+      <h1>CIRRS <span>Campus Issue Reporting</span></h1>
+    </div>
+    <div class="user-profile">
+      <span class="user-name">Y. Sai Charan Reddy (2420030133)</span>
+      <span class="tag">Student</span>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Issue Submission Form -->
+    <section class="card form-card">
+      <h2>Report a New Campus Issue</h2>
+      <form id="issue-form">
+        <div class="form-group">
+          <label for="issue-title">Issue Title</label>
+          <input type="text" id="issue-title" placeholder="e.g. Wi-Fi Router Not Working in Library 2nd Floor" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="issue-category">Category</label>
+            <select id="issue-category" required>
+              <option value="">Select Category</option>
+              <option value="Wi-Fi / Network">Wi-Fi / Network</option>
+              <option value="Electrical & Aircon">Electrical & Aircon</option>
+              <option value="Plumbing & Water">Plumbing & Water</option>
+              <option value="Sanitation & Cleanliness">Sanitation & Cleanliness</option>
+              <option value="Classroom Furniture">Classroom Furniture</option>
+              <option value="Hostel & Transport">Hostel & Transport</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="issue-location">Location / Room No</label>
+            <input type="text" id="issue-location" placeholder="e.g. Block B - Room 204" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="issue-priority">Priority Level</label>
+          <select id="issue-priority" required>
+            <option value="Low">Low (General Inquiry / Minor)</option>
+            <option value="Medium" selected>Medium (Standard Repair)</option>
+            <option value="High">High (Urgent Repair)</option>
+            <option value="Emergency">Emergency (Safety Hazard)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="issue-description">Detailed Description</label>
+          <textarea id="issue-description" rows="3" placeholder="Provide details about the issue..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Report</button>
+      </form>
+    </section>
+
+    <!-- Issue Status & Dashboard -->
+    <section class="card dashboard-card">
+      <div class="dashboard-header">
+        <h2>Live Issue Tracker</h2>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="Reported">Reported</button>
+          <button class="filter-btn" data-filter="In Progress">In Progress</button>
+          <button class="filter-btn" data-filter="Resolved">Resolved</button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="issue-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title & Category</th>
+              <th>Location</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="issue-list">
+            <!-- Dynamic issue rows will render here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Campus Issue Reporting and Resolution System (CIRRS) &copy; 2026 KLH ASE Project | Team ID: 2420030133</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
